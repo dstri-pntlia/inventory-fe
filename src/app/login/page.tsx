@@ -1,81 +1,30 @@
-// src/app/login/page.tsx
-'use client';
-
-import { useState } from 'react';
-import { api } from '@/lib/api';
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { LoginForm } from "@/components/auth/LoginForm";
+import Link from "next/link";
 
 export default function LoginPage() {
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
-
-  const handleLogin = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
-    setError('');
-
-    try {
-      const res = await api.post('/login', { username, password });
-      if (res.data.status === 0) {
-        // Simpan token atau user info di localStorage
-        localStorage.setItem('token', res.data.token);
-        // Redirect ke dashboard
-        window.location.href = '/dashboard';
-      } else {
-        setError(res.data.message || 'Invalid credentials');
-      }
-    } catch (err) {
-      console.error(err);
-      setError('Login failed. Please try again.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
   return (
-    <div className="flex items-center justify-center min-h-screen">
-      <Card className="w-full max-w-sm">
-        <CardHeader>
-          <CardTitle className="text-xl font-bold text-center">Login</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleLogin} className="space-y-4">
-            {error && <p className="text-sm text-red-500">{error}</p>}
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-black via-gray-700 to-white">
+      <div className="w-full max-w-md">
+        <div className="bg-white rounded-2xl shadow-2xl p-10 space-y-6">
+          <div className="text-center space-y-2">
+            <h1 className="text-3xl font-bold text-gray-800">Sign In</h1>
+            <p className="text-gray-500 text-sm">
+              Please login to your account
+            </p>
+          </div>
 
-            <div>
-              <Label htmlFor="username">Username</Label>
-              <Input
-                id="username"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                placeholder="Enter username"
-                required
-              />
-            </div>
+          <LoginForm />
 
-            <div>
-              <Label htmlFor="password">Password</Label>
-              <Input
-                id="password"
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter password"
-                required
-              />
-            </div>
-
-            <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? 'Logging in...' : 'Login'}
-            </Button>
-          </form>
-        </CardContent>
-      </Card>
+          <div className="text-center">
+            <Link
+              href="/register"
+              className="text-sm text-indigo-600 font-medium hover:underline"
+            >
+              Don&apos;t have an account? Register
+            </Link>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
